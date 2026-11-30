@@ -5,9 +5,19 @@
       "title": "مِرآة · صورة تسوّق",
       "icon": "sicon-cursor-click",
       "name": "mirah-lookbook",
-      "key": "3a82006b-728f-5cec-bf4a-3d858b4aabe5",
-      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-lookbook.jpg",
       "fields": [
+        {
+          "id": "eyebrow",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "سطر علوي صغير",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "تسوّق الإطلالة",
+          "placeholder": "",
+          "multilanguage": true
+        },
         {
           "id": "title",
           "icon": "sicon-format-text-alt",
@@ -15,8 +25,8 @@
           "label": "العنوان",
           "format": "text",
           "required": false,
-          "maxLength": 120,
-          "value": "تسوّق الإطلالة",
+          "maxLength": 90,
+          "value": "اضغط على النقاط وتسوّق القطع",
           "placeholder": "",
           "multilanguage": true
         },
@@ -27,17 +37,36 @@
           "label": "الوصف",
           "format": "textarea",
           "required": false,
-          "maxLength": 200,
-          "value": "اضغط على النقاط لتشوف القطع",
+          "maxLength": 260,
+          "value": "كل نقطة في الصورة مربوطة بمنتج من متجرنا، أضفه للسلة بدون ما تطلع من الصفحة",
           "placeholder": "",
           "multilanguage": true
+        },
+        {
+          "id": "s_show_head",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار العنوان والوصف",
+          "required": false,
+          "value": true,
+          "selected": true
         },
         {
           "id": "image",
           "icon": "sicon-image-landscape",
           "type": "string",
           "format": "image",
-          "label": "الصورة",
+          "label": "الصورة (يفضّل 1600×1100)",
+          "required": false,
+          "value": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/lookbook.jpg"
+        },
+        {
+          "id": "image_m",
+          "icon": "sicon-image-landscape",
+          "type": "string",
+          "format": "image",
+          "label": "صورة الجوال (اختياري)",
           "required": false,
           "value": ""
         },
@@ -46,33 +75,18 @@
           "icon": "sicon-list",
           "type": "collection",
           "format": "collection",
-          "required": true,
-          "minLength": 1,
-          "maxLength": 8,
-          "item_label": "نقطة منتج",
+          "required": false,
+          "minLength": 0,
+          "maxLength": 10,
+          "item_label": "نقطة",
+          "label": "النقاط على الصورة",
           "fields": [
-            {
-              "id": "product",
-              "icon": "sicon-box",
-              "type": "items",
-              "label": "المنتج",
-              "placeholder": "ابحث في منتجاتك...",
-              "format": "dropdown-list",
-              "source": "products",
-              "options": [],
-              "required": true,
-              "selected": [],
-              "searchable": true,
-              "multichoice": false,
-              "minLength": 1,
-              "maxLength": 1
-            },
             {
               "id": "x",
               "icon": "sicon-hashtag",
               "type": "number",
               "format": "slider",
-              "label": "الموقع الأفقي (%)",
+              "label": "الموضع الأفقي (%)",
               "required": false,
               "value": 50,
               "minimum": 0,
@@ -83,34 +97,770 @@
               "icon": "sicon-hashtag",
               "type": "number",
               "format": "slider",
-              "label": "الموقع العمودي (%)",
+              "label": "الموضع العمودي (%)",
               "required": false,
               "value": 50,
               "minimum": 0,
               "maximum": 100
+            },
+            {
+              "id": "product",
+              "icon": "sicon-box",
+              "type": "items",
+              "label": "المنتج (فارغ = منتج تلقائي من متجرك)",
+              "placeholder": "ابحث في منتجاتك...",
+              "format": "dropdown-list",
+              "source": "products",
+              "options": [],
+              "required": false,
+              "selected": [],
+              "searchable": true,
+              "multichoice": true,
+              "minLength": 0,
+              "maxLength": 1
+            },
+            {
+              "id": "label",
+              "icon": "sicon-format-text-alt",
+              "type": "string",
+              "label": "اسم بديل للنقطة (اختياري)",
+              "format": "text",
+              "required": false,
+              "maxLength": 40,
+              "value": "",
+              "placeholder": "",
+              "multilanguage": true
             }
           ],
-          "value": []
+          "value": [
+            {
+              "x": 30,
+              "y": 30,
+              "label": ""
+            },
+            {
+              "x": 50,
+              "y": 52,
+              "label": ""
+            },
+            {
+              "x": 83,
+              "y": 36,
+              "label": ""
+            },
+            {
+              "x": 82,
+              "y": 74,
+              "label": ""
+            }
+          ]
         },
         {
-          "id": "color",
+          "id": "auto_source",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🤖 مصدر المنتجات للنقاط بدون منتج",
+          "required": false,
+          "options": [
+            {
+              "label": "الأكثر مبيعاً",
+              "value": "best_selling",
+              "key": "best_selling"
+            },
+            {
+              "label": "الأحدث",
+              "value": "latest",
+              "key": "latest"
+            },
+            {
+              "label": "العروض",
+              "value": "offers",
+              "key": "offers"
+            },
+            {
+              "label": "الأعلى تقييماً",
+              "value": "top-rated",
+              "key": "top-rated"
+            }
+          ],
+          "selected": [
+            {
+              "label": "الأكثر مبيعاً",
+              "value": "best_selling",
+              "key": "best_selling"
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "التخطيط",
+          "required": false,
+          "options": [
+            {
+              "label": "الصورة + قائمة القطع بجانبها",
+              "value": "side",
+              "key": "side"
+            },
+            {
+              "label": "الصورة بعرض كامل",
+              "value": "full",
+              "key": "full"
+            }
+          ],
+          "selected": [
+            {
+              "label": "الصورة + قائمة القطع بجانبها",
+              "value": "side",
+              "key": "side"
+            }
+          ]
+        },
+        {
+          "id": "dot",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "شكل النقطة",
+          "required": false,
+          "options": [
+            {
+              "label": "نبض",
+              "value": "pulse",
+              "key": "pulse"
+            },
+            {
+              "label": "رقم",
+              "value": "number",
+              "key": "number"
+            },
+            {
+              "label": "علامة +",
+              "value": "plus",
+              "key": "plus"
+            }
+          ],
+          "selected": [
+            {
+              "label": "نبض",
+              "value": "pulse",
+              "key": "pulse"
+            }
+          ]
+        },
+        {
+          "id": "list",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "قائمة القطع مع السعر وزر الإضافة",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "add_all",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "زر «أضف الإطلالة كاملة»",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "total",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار مجموع الإطلالة",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "ratio",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "نسبة ارتفاع الصورة (%)",
+          "required": false,
+          "value": 70,
+          "minimum": 40,
+          "maximum": 140
+        },
+        {
+          "id": "s_theme",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🎨 نمط التصميم",
+          "required": false,
+          "options": [
+            {
+              "label": "تلقائي (ألوان متجرك)",
+              "value": "auto",
+              "key": "auto"
+            },
+            {
+              "label": "فاتح",
+              "value": "light",
+              "key": "light"
+            },
+            {
+              "label": "عاجي فاخر",
+              "value": "ivory",
+              "key": "ivory"
+            },
+            {
+              "label": "داكن",
+              "value": "dark",
+              "key": "dark"
+            },
+            {
+              "label": "ليلي ملكي",
+              "value": "midnight",
+              "key": "midnight"
+            },
+            {
+              "label": "زجاجي",
+              "value": "glass",
+              "key": "glass"
+            },
+            {
+              "label": "بلون المتجر",
+              "value": "accent",
+              "key": "accent"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (ألوان متجرك)",
+              "value": "auto",
+              "key": "auto"
+            }
+          ]
+        },
+        {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون مميز (اختياري — الافتراضي لون متجرك)",
+          "label": "🎨 اللون الأساسي",
+          "required": false,
+          "value": "#b88a44"
+        },
+        {
+          "id": "s_accent2",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 اللون الثانوي",
+          "required": false,
+          "value": "#7a5a2c"
+        },
+        {
+          "id": "s_bg",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون الخلفية",
+          "required": false,
+          "value": "#ffffff"
+        },
+        {
+          "id": "s_text",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون النص",
+          "required": false,
+          "value": "#17140f"
+        },
+        {
+          "id": "s_card",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون البطاقات",
+          "required": false,
+          "value": "#faf8f4"
+        },
+        {
+          "id": "s_bg_image",
+          "icon": "sicon-image-landscape",
+          "type": "string",
+          "format": "image",
+          "label": "🖼️ صورة خلفية للقسم (اختياري)",
           "required": false,
           "value": ""
+        },
+        {
+          "id": "s_overlay",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🖼️ تعتيم صورة الخلفية (%)",
+          "required": false,
+          "value": 45,
+          "minimum": 0,
+          "maximum": 90
+        },
+        {
+          "id": "s_pattern",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🖼️ زخرفة الخلفية",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "نقاط",
+              "value": "dots",
+              "key": "dots"
+            },
+            {
+              "label": "شبكة",
+              "value": "grid",
+              "key": "grid"
+            },
+            {
+              "label": "نجمة عربية",
+              "value": "arabesque",
+              "key": "arabesque"
+            },
+            {
+              "label": "أمواج",
+              "value": "waves",
+              "key": "waves"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            }
+          ]
+        },
+        {
+          "id": "s_font",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔤 الخط",
+          "required": false,
+          "options": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            },
+            {
+              "label": "تجوال",
+              "value": "tajawal",
+              "key": "tajawal"
+            },
+            {
+              "label": "القاهرة",
+              "value": "cairo",
+              "key": "cairo"
+            },
+            {
+              "label": "المراعي",
+              "value": "almarai",
+              "key": "almarai"
+            },
+            {
+              "label": "IBM Plex عربي",
+              "value": "plex",
+              "key": "plex"
+            },
+            {
+              "label": "المسيري",
+              "value": "messiri",
+              "key": "messiri"
+            },
+            {
+              "label": "ريدكس",
+              "value": "readex",
+              "key": "readex"
+            },
+            {
+              "label": "نوتو كوفي",
+              "value": "kufi",
+              "key": "kufi"
+            },
+            {
+              "label": "أميري",
+              "value": "amiri",
+              "key": "amiri"
+            },
+            {
+              "label": "روبيك",
+              "value": "rubik",
+              "key": "rubik"
+            }
+          ],
+          "selected": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            }
+          ]
+        },
+        {
+          "id": "s_title_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم العنوان (px)",
+          "required": false,
+          "value": 38,
+          "minimum": 18,
+          "maximum": 72
+        },
+        {
+          "id": "s_text_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم النص (px)",
+          "required": false,
+          "value": 16,
+          "minimum": 12,
+          "maximum": 22
+        },
+        {
+          "id": "s_align",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 محاذاة العنوان",
+          "required": false,
+          "options": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            },
+            {
+              "label": "في المنتصف",
+              "value": "center",
+              "key": "center"
+            },
+            {
+              "label": "نهاية السطر",
+              "value": "end",
+              "key": "end"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            }
+          ]
+        },
+        {
+          "id": "s_width",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 عرض المحتوى",
+          "required": false,
+          "options": [
+            {
+              "label": "ضيق",
+              "value": "narrow",
+              "key": "narrow"
+            },
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "عريض",
+              "value": "wide",
+              "key": "wide"
+            },
+            {
+              "label": "كامل الشاشة",
+              "value": "full",
+              "key": "full"
+            }
+          ],
+          "selected": [
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            }
+          ]
+        },
+        {
+          "id": "s_pad_top",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة العلوية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_pad_bottom",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة السفلية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_gap",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة بين العناصر (px)",
+          "required": false,
+          "value": 18,
+          "minimum": 4,
+          "maximum": 48
+        },
+        {
+          "id": "s_radius",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 استدارة الزوايا (px)",
+          "required": false,
+          "value": 22,
+          "minimum": 0,
+          "maximum": 48
+        },
+        {
+          "id": "s_shadow",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 عمق الظل (0-5)",
+          "required": false,
+          "value": 2,
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "id": "s_border",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📐 إطار رفيع حول البطاقات",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_btn_style",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔘 شكل الأزرار",
+          "required": false,
+          "options": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            },
+            {
+              "label": "مستدير",
+              "value": "rounded",
+              "key": "rounded"
+            },
+            {
+              "label": "حاد",
+              "value": "square",
+              "key": "square"
+            },
+            {
+              "label": "إطار فقط",
+              "value": "outline",
+              "key": "outline"
+            },
+            {
+              "label": "خط سفلي",
+              "value": "underline",
+              "key": "underline"
+            }
+          ],
+          "selected": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            }
+          ]
+        },
+        {
+          "id": "s_anim",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "✨ حركة الظهور",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "تلاشي",
+              "value": "fade",
+              "key": "fade"
+            },
+            {
+              "label": "صعود",
+              "value": "rise",
+              "key": "rise"
+            },
+            {
+              "label": "تكبير",
+              "value": "zoom",
+              "key": "zoom"
+            },
+            {
+              "label": "ضبابي",
+              "value": "blur",
+              "key": "blur"
+            },
+            {
+              "label": "انزلاق",
+              "value": "slide",
+              "key": "slide"
+            }
+          ],
+          "selected": [
+            {
+              "label": "صعود",
+              "value": "rise",
+              "key": "rise"
+            }
+          ]
+        },
+        {
+          "id": "s_anim_ms",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "✨ سرعة الحركة (ms)",
+          "required": false,
+          "value": 700,
+          "minimum": 150,
+          "maximum": 2000
+        },
+        {
+          "id": "s_stagger",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "✨ ظهور متتابع للعناصر",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "s_hide_mobile",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📱 إخفاء على الجوال",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_hide_desktop",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🖥️ إخفاء على الكمبيوتر",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_anchor",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "🔗 معرّف القسم للروابط الداخلية (مثلاً offers)",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "id": "s_hints",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
+          "required": false,
+          "value": true,
+          "selected": true
         }
-      ]
+      ],
+      "key": "3a82006b-728f-5cec-bf4a-3d858b4aabe5",
+      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-lookbook.jpg"
     },
     {
       "title": "مِرآة · قبل وبعد",
       "icon": "sicon-swap-horizontal",
       "name": "mirah-before-after",
-      "key": "a75515e3-5b14-5104-a512-e19ad1e3a2d1",
-      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-before-after.jpg",
       "fields": [
+        {
+          "id": "eyebrow",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "سطر علوي صغير",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "النتيجة تتكلم",
+          "placeholder": "",
+          "multilanguage": true
+        },
         {
           "id": "title",
           "icon": "sicon-format-text-alt",
@@ -118,7 +868,7 @@
           "label": "العنوان",
           "format": "text",
           "required": false,
-          "maxLength": 120,
+          "maxLength": 90,
           "value": "الفرق واضح",
           "placeholder": "",
           "multilanguage": true
@@ -130,34 +880,44 @@
           "label": "الوصف",
           "format": "textarea",
           "required": false,
-          "maxLength": 200,
-          "value": "اسحب وشوف الفرق بنفسك",
+          "maxLength": 260,
+          "value": "اسحب الخط وشوف الفرق بنفسك",
           "placeholder": "",
           "multilanguage": true
+        },
+        {
+          "id": "s_show_head",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار العنوان والوصف",
+          "required": false,
+          "value": true,
+          "selected": true
         },
         {
           "id": "before",
           "icon": "sicon-image-landscape",
           "type": "string",
           "format": "image",
-          "label": "صورة قبل",
+          "label": "صورة «قبل»",
           "required": false,
-          "value": ""
+          "value": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/before.jpg"
         },
         {
           "id": "after",
           "icon": "sicon-image-landscape",
           "type": "string",
           "format": "image",
-          "label": "صورة بعد",
+          "label": "صورة «بعد»",
           "required": false,
-          "value": ""
+          "value": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/after.jpg"
         },
         {
           "id": "before_label",
           "icon": "sicon-format-text-alt",
           "type": "string",
-          "label": "عنوان قبل",
+          "label": "عنوان «قبل»",
           "format": "text",
           "required": false,
           "maxLength": 20,
@@ -169,13 +929,250 @@
           "id": "after_label",
           "icon": "sicon-format-text-alt",
           "type": "string",
-          "label": "عنوان بعد",
+          "label": "عنوان «بعد»",
           "format": "text",
           "required": false,
           "maxLength": 20,
           "value": "بعد",
           "placeholder": "",
           "multilanguage": true
+        },
+        {
+          "id": "start",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "موضع الخط عند البداية (%)",
+          "required": false,
+          "value": 50,
+          "minimum": 5,
+          "maximum": 95
+        },
+        {
+          "id": "direction",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "اتجاه السحب",
+          "required": false,
+          "options": [
+            {
+              "label": "أفقي",
+              "value": "h",
+              "key": "h"
+            },
+            {
+              "label": "عمودي",
+              "value": "v",
+              "key": "v"
+            }
+          ],
+          "selected": [
+            {
+              "label": "أفقي",
+              "value": "h",
+              "key": "h"
+            }
+          ]
+        },
+        {
+          "id": "hint_anim",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "حركة تلميح عند الظهور",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "points",
+          "icon": "sicon-list",
+          "type": "collection",
+          "format": "collection",
+          "required": false,
+          "minLength": 0,
+          "maxLength": 6,
+          "item_label": "نقطة",
+          "label": "نقاط الفرق (تظهر بجانب الصورة)",
+          "fields": [
+            {
+              "id": "icon",
+              "icon": "sicon-list",
+              "type": "items",
+              "format": "radio-list",
+              "label": "الأيقونة",
+              "required": false,
+              "options": [
+                {
+                  "label": "🚚 شاحنة توصيل",
+                  "value": "truck",
+                  "key": "truck"
+                },
+                {
+                  "label": "↩️ استرجاع",
+                  "value": "return",
+                  "key": "return"
+                },
+                {
+                  "label": "🔒 قفل / دفع آمن",
+                  "value": "lock",
+                  "key": "lock"
+                },
+                {
+                  "label": "💬 محادثة / دعم",
+                  "value": "chat",
+                  "key": "chat"
+                },
+                {
+                  "label": "🛡️ درع / ضمان",
+                  "value": "shield",
+                  "key": "shield"
+                },
+                {
+                  "label": "⭐ نجمة",
+                  "value": "star",
+                  "key": "star"
+                },
+                {
+                  "label": "🎁 هدية",
+                  "value": "gift",
+                  "key": "gift"
+                },
+                {
+                  "label": "⏰ ساعة",
+                  "value": "clock",
+                  "key": "clock"
+                },
+                {
+                  "label": "✅ علامة صح",
+                  "value": "check",
+                  "key": "check"
+                },
+                {
+                  "label": "💳 بطاقة دفع",
+                  "value": "card",
+                  "key": "card"
+                },
+                {
+                  "label": "🏅 وسام",
+                  "value": "award",
+                  "key": "award"
+                },
+                {
+                  "label": "📞 هاتف",
+                  "value": "phone",
+                  "key": "phone"
+                },
+                {
+                  "label": "📦 صندوق / تغليف",
+                  "value": "box",
+                  "key": "box"
+                },
+                {
+                  "label": "❤️ قلب",
+                  "value": "heart",
+                  "key": "heart"
+                },
+                {
+                  "label": "🏷️ خصم / سعر",
+                  "value": "tag",
+                  "key": "tag"
+                },
+                {
+                  "label": "🌿 طبيعي",
+                  "value": "leaf",
+                  "key": "leaf"
+                },
+                {
+                  "label": "🥇 جودة",
+                  "value": "medal",
+                  "key": "medal"
+                },
+                {
+                  "label": "✨ لمعة",
+                  "value": "sparkle",
+                  "key": "sparkle"
+                },
+                {
+                  "label": "📏 مقاس",
+                  "value": "ruler",
+                  "key": "ruler"
+                },
+                {
+                  "label": "👛 محفظة",
+                  "value": "wallet",
+                  "key": "wallet"
+                },
+                {
+                  "label": "👤 شخص",
+                  "value": "user",
+                  "key": "user"
+                },
+                {
+                  "label": "📍 موقع",
+                  "value": "map",
+                  "key": "map"
+                },
+                {
+                  "label": "⚡ سرعة",
+                  "value": "bolt",
+                  "key": "bolt"
+                }
+              ],
+              "selected": [
+                {
+                  "label": "✅ علامة صح",
+                  "value": "check",
+                  "key": "check"
+                }
+              ]
+            },
+            {
+              "id": "text",
+              "icon": "sicon-format-text-alt",
+              "type": "string",
+              "label": "النقطة",
+              "format": "text",
+              "required": false,
+              "maxLength": 60,
+              "value": "نقطة جديدة",
+              "placeholder": "",
+              "multilanguage": true
+            }
+          ],
+          "value": [
+            {
+              "icon": [
+                {
+                  "label": "✨ لمعة",
+                  "value": "sparkle",
+                  "key": "sparkle"
+                }
+              ],
+              "text": "لمعان يرجع كأنه جديد"
+            },
+            {
+              "icon": [
+                {
+                  "label": "🛡️ درع / ضمان",
+                  "value": "shield",
+                  "key": "shield"
+                }
+              ],
+              "text": "حماية تدوم أطول"
+            },
+            {
+              "icon": [
+                {
+                  "label": "⏰ ساعة",
+                  "value": "clock",
+                  "key": "clock"
+                }
+              ],
+              "text": "النتيجة خلال دقائق"
+            }
+          ]
         },
         {
           "id": "button",
@@ -185,7 +1182,7 @@
           "format": "text",
           "required": false,
           "maxLength": 30,
-          "value": "",
+          "value": "اطلبه الآن",
           "placeholder": "",
           "multilanguage": true
         },
@@ -197,51 +1194,646 @@
           "label": "رابط الزر",
           "required": false,
           "value": "",
-          "placeholder": "https://"
+          "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
         },
         {
-          "id": "color",
+          "id": "product",
+          "icon": "sicon-box",
+          "type": "items",
+          "label": "منتج مرتبط (اختياري: يظهر سعره مع الزر)",
+          "placeholder": "ابحث في منتجاتك...",
+          "format": "dropdown-list",
+          "source": "products",
+          "options": [],
+          "required": false,
+          "selected": [],
+          "searchable": true,
+          "multichoice": true,
+          "minLength": 0,
+          "maxLength": 1
+        },
+        {
+          "id": "ratio",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "نسبة ارتفاع الصورة (%)",
+          "required": false,
+          "value": 75,
+          "minimum": 40,
+          "maximum": 140
+        },
+        {
+          "id": "s_theme",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🎨 نمط التصميم",
+          "required": false,
+          "options": [
+            {
+              "label": "تلقائي (ألوان متجرك)",
+              "value": "auto",
+              "key": "auto"
+            },
+            {
+              "label": "فاتح",
+              "value": "light",
+              "key": "light"
+            },
+            {
+              "label": "عاجي فاخر",
+              "value": "ivory",
+              "key": "ivory"
+            },
+            {
+              "label": "داكن",
+              "value": "dark",
+              "key": "dark"
+            },
+            {
+              "label": "ليلي ملكي",
+              "value": "midnight",
+              "key": "midnight"
+            },
+            {
+              "label": "زجاجي",
+              "value": "glass",
+              "key": "glass"
+            },
+            {
+              "label": "بلون المتجر",
+              "value": "accent",
+              "key": "accent"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (ألوان متجرك)",
+              "value": "auto",
+              "key": "auto"
+            }
+          ]
+        },
+        {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون مميز (اختياري — الافتراضي لون متجرك)",
+          "label": "🎨 اللون الأساسي",
+          "required": false,
+          "value": "#b88a44"
+        },
+        {
+          "id": "s_accent2",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 اللون الثانوي",
+          "required": false,
+          "value": "#7a5a2c"
+        },
+        {
+          "id": "s_bg",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون الخلفية",
+          "required": false,
+          "value": "#ffffff"
+        },
+        {
+          "id": "s_text",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون النص",
+          "required": false,
+          "value": "#17140f"
+        },
+        {
+          "id": "s_card",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون البطاقات",
+          "required": false,
+          "value": "#faf8f4"
+        },
+        {
+          "id": "s_bg_image",
+          "icon": "sicon-image-landscape",
+          "type": "string",
+          "format": "image",
+          "label": "🖼️ صورة خلفية للقسم (اختياري)",
           "required": false,
           "value": ""
+        },
+        {
+          "id": "s_overlay",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🖼️ تعتيم صورة الخلفية (%)",
+          "required": false,
+          "value": 45,
+          "minimum": 0,
+          "maximum": 90
+        },
+        {
+          "id": "s_pattern",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🖼️ زخرفة الخلفية",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "نقاط",
+              "value": "dots",
+              "key": "dots"
+            },
+            {
+              "label": "شبكة",
+              "value": "grid",
+              "key": "grid"
+            },
+            {
+              "label": "نجمة عربية",
+              "value": "arabesque",
+              "key": "arabesque"
+            },
+            {
+              "label": "أمواج",
+              "value": "waves",
+              "key": "waves"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            }
+          ]
+        },
+        {
+          "id": "s_font",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔤 الخط",
+          "required": false,
+          "options": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            },
+            {
+              "label": "تجوال",
+              "value": "tajawal",
+              "key": "tajawal"
+            },
+            {
+              "label": "القاهرة",
+              "value": "cairo",
+              "key": "cairo"
+            },
+            {
+              "label": "المراعي",
+              "value": "almarai",
+              "key": "almarai"
+            },
+            {
+              "label": "IBM Plex عربي",
+              "value": "plex",
+              "key": "plex"
+            },
+            {
+              "label": "المسيري",
+              "value": "messiri",
+              "key": "messiri"
+            },
+            {
+              "label": "ريدكس",
+              "value": "readex",
+              "key": "readex"
+            },
+            {
+              "label": "نوتو كوفي",
+              "value": "kufi",
+              "key": "kufi"
+            },
+            {
+              "label": "أميري",
+              "value": "amiri",
+              "key": "amiri"
+            },
+            {
+              "label": "روبيك",
+              "value": "rubik",
+              "key": "rubik"
+            }
+          ],
+          "selected": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            }
+          ]
+        },
+        {
+          "id": "s_title_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم العنوان (px)",
+          "required": false,
+          "value": 38,
+          "minimum": 18,
+          "maximum": 72
+        },
+        {
+          "id": "s_text_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم النص (px)",
+          "required": false,
+          "value": 16,
+          "minimum": 12,
+          "maximum": 22
+        },
+        {
+          "id": "s_align",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 محاذاة العنوان",
+          "required": false,
+          "options": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            },
+            {
+              "label": "في المنتصف",
+              "value": "center",
+              "key": "center"
+            },
+            {
+              "label": "نهاية السطر",
+              "value": "end",
+              "key": "end"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            }
+          ]
+        },
+        {
+          "id": "s_width",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 عرض المحتوى",
+          "required": false,
+          "options": [
+            {
+              "label": "ضيق",
+              "value": "narrow",
+              "key": "narrow"
+            },
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "عريض",
+              "value": "wide",
+              "key": "wide"
+            },
+            {
+              "label": "كامل الشاشة",
+              "value": "full",
+              "key": "full"
+            }
+          ],
+          "selected": [
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            }
+          ]
+        },
+        {
+          "id": "s_pad_top",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة العلوية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_pad_bottom",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة السفلية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_gap",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة بين العناصر (px)",
+          "required": false,
+          "value": 18,
+          "minimum": 4,
+          "maximum": 48
+        },
+        {
+          "id": "s_radius",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 استدارة الزوايا (px)",
+          "required": false,
+          "value": 22,
+          "minimum": 0,
+          "maximum": 48
+        },
+        {
+          "id": "s_shadow",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 عمق الظل (0-5)",
+          "required": false,
+          "value": 2,
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "id": "s_border",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📐 إطار رفيع حول البطاقات",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_btn_style",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔘 شكل الأزرار",
+          "required": false,
+          "options": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            },
+            {
+              "label": "مستدير",
+              "value": "rounded",
+              "key": "rounded"
+            },
+            {
+              "label": "حاد",
+              "value": "square",
+              "key": "square"
+            },
+            {
+              "label": "إطار فقط",
+              "value": "outline",
+              "key": "outline"
+            },
+            {
+              "label": "خط سفلي",
+              "value": "underline",
+              "key": "underline"
+            }
+          ],
+          "selected": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            }
+          ]
+        },
+        {
+          "id": "s_anim",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "✨ حركة الظهور",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "تلاشي",
+              "value": "fade",
+              "key": "fade"
+            },
+            {
+              "label": "صعود",
+              "value": "rise",
+              "key": "rise"
+            },
+            {
+              "label": "تكبير",
+              "value": "zoom",
+              "key": "zoom"
+            },
+            {
+              "label": "ضبابي",
+              "value": "blur",
+              "key": "blur"
+            },
+            {
+              "label": "انزلاق",
+              "value": "slide",
+              "key": "slide"
+            }
+          ],
+          "selected": [
+            {
+              "label": "صعود",
+              "value": "rise",
+              "key": "rise"
+            }
+          ]
+        },
+        {
+          "id": "s_anim_ms",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "✨ سرعة الحركة (ms)",
+          "required": false,
+          "value": 700,
+          "minimum": 150,
+          "maximum": 2000
+        },
+        {
+          "id": "s_stagger",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "✨ ظهور متتابع للعناصر",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "s_hide_mobile",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📱 إخفاء على الجوال",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_hide_desktop",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🖥️ إخفاء على الكمبيوتر",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_anchor",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "🔗 معرّف القسم للروابط الداخلية (مثلاً offers)",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "id": "s_hints",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
+          "required": false,
+          "value": true,
+          "selected": true
         }
-      ]
+      ],
+      "key": "a75515e3-5b14-5104-a512-e19ad1e3a2d1",
+      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-before-after.jpg"
     },
     {
       "title": "مِرآة · فيديو سينمائي",
       "icon": "sicon-video",
       "name": "mirah-video-hero",
-      "key": "3986cfe6-4d00-5aea-b9f7-f16fabf84dc7",
-      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-video-hero.jpg",
       "fields": [
         {
           "id": "video",
           "icon": "sicon-link",
           "type": "string",
           "format": "url",
-          "label": "رابط فيديو MP4 (مباشر)",
+          "label": "رابط فيديو MP4 أو يوتيوب (اختياري — بدونه تعرض الصور بحركة سينمائية)",
           "required": false,
           "value": "",
-          "placeholder": "https://"
+          "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
         },
         {
           "id": "poster",
           "icon": "sicon-image-landscape",
           "type": "string",
           "format": "image",
-          "label": "صورة الغلاف (تظهر قبل الفيديو وعلى وضع توفير البيانات)",
+          "label": "صورة الغلاف / الصورة الأولى",
           "required": false,
-          "value": ""
+          "value": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/hero-fashion.jpg"
+        },
+        {
+          "id": "slides",
+          "icon": "sicon-list",
+          "type": "collection",
+          "format": "collection",
+          "required": false,
+          "minLength": 0,
+          "maxLength": 6,
+          "item_label": "صورة",
+          "label": "صور إضافية للعرض السينمائي (عند عدم وجود فيديو)",
+          "fields": [
+            {
+              "id": "image",
+              "icon": "sicon-image-landscape",
+              "type": "string",
+              "format": "image",
+              "label": "الصورة",
+              "required": false,
+              "value": ""
+            }
+          ],
+          "value": [
+            {
+              "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/life-1.jpg"
+            },
+            {
+              "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/life-2.jpg"
+            }
+          ]
         },
         {
           "id": "eyebrow",
           "icon": "sicon-format-text-alt",
           "type": "string",
-          "label": "سطر صغير فوق العنوان",
+          "label": "السطر العلوي",
           "format": "text",
           "required": false,
           "maxLength": 40,
@@ -269,7 +1861,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 200,
-          "value": "",
+          "value": "تفاصيل مختارة بعناية لكل يوم ولكل مناسبة",
           "placeholder": "",
           "multilanguage": true
         },
@@ -293,7 +1885,61 @@
           "label": "رابط الزر",
           "required": false,
           "value": "",
-          "placeholder": "https://"
+          "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
+        },
+        {
+          "id": "button2",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "زر ثانٍ (اختياري)",
+          "format": "text",
+          "required": false,
+          "maxLength": 30,
+          "value": "شاهد التشكيلة",
+          "placeholder": "",
+          "multilanguage": true
+        },
+        {
+          "id": "link2",
+          "icon": "sicon-link",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الزر الثاني",
+          "required": false,
+          "value": "",
+          "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
+        },
+        {
+          "id": "align",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "مكان النص",
+          "required": false,
+          "options": [
+            {
+              "label": "بداية الشاشة",
+              "value": "start",
+              "key": "start"
+            },
+            {
+              "label": "في المنتصف",
+              "value": "center",
+              "key": "center"
+            },
+            {
+              "label": "نهاية الشاشة",
+              "value": "end",
+              "key": "end"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بداية الشاشة",
+              "value": "start",
+              "key": "start"
+            }
+          ]
         },
         {
           "id": "height",
@@ -303,7 +1949,7 @@
           "label": "الارتفاع (% من الشاشة)",
           "required": false,
           "value": 85,
-          "minimum": 50,
+          "minimum": 40,
           "maximum": 100
         },
         {
@@ -311,31 +1957,612 @@
           "icon": "sicon-hashtag",
           "type": "number",
           "format": "slider",
-          "label": "تعتيم (%)",
+          "label": "تعتيم الخلفية (%)",
           "required": false,
-          "value": 70,
+          "value": 45,
           "minimum": 0,
-          "maximum": 95
+          "maximum": 90
         },
         {
-          "id": "color",
+          "id": "slide_seconds",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "مدة كل صورة (ثانية)",
+          "required": false,
+          "value": 6,
+          "minimum": 3,
+          "maximum": 15
+        },
+        {
+          "id": "sound_toggle",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "زر تشغيل الصوت للفيديو",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "scroll_cue",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "مؤشر «انزل للأسفل»",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "s_theme",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🎨 نمط التصميم",
+          "required": false,
+          "options": [
+            {
+              "label": "تلقائي (ألوان متجرك)",
+              "value": "auto",
+              "key": "auto"
+            },
+            {
+              "label": "فاتح",
+              "value": "light",
+              "key": "light"
+            },
+            {
+              "label": "عاجي فاخر",
+              "value": "ivory",
+              "key": "ivory"
+            },
+            {
+              "label": "داكن",
+              "value": "dark",
+              "key": "dark"
+            },
+            {
+              "label": "ليلي ملكي",
+              "value": "midnight",
+              "key": "midnight"
+            },
+            {
+              "label": "زجاجي",
+              "value": "glass",
+              "key": "glass"
+            },
+            {
+              "label": "بلون المتجر",
+              "value": "accent",
+              "key": "accent"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (ألوان متجرك)",
+              "value": "auto",
+              "key": "auto"
+            }
+          ]
+        },
+        {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون مميز (اختياري — الافتراضي لون متجرك)",
+          "label": "🎨 اللون الأساسي",
+          "required": false,
+          "value": "#b88a44"
+        },
+        {
+          "id": "s_accent2",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 اللون الثانوي",
+          "required": false,
+          "value": "#7a5a2c"
+        },
+        {
+          "id": "s_bg",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون الخلفية",
+          "required": false,
+          "value": "#ffffff"
+        },
+        {
+          "id": "s_text",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون النص",
+          "required": false,
+          "value": "#17140f"
+        },
+        {
+          "id": "s_card",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون البطاقات",
+          "required": false,
+          "value": "#faf8f4"
+        },
+        {
+          "id": "s_bg_image",
+          "icon": "sicon-image-landscape",
+          "type": "string",
+          "format": "image",
+          "label": "🖼️ صورة خلفية للقسم (اختياري)",
           "required": false,
           "value": ""
+        },
+        {
+          "id": "s_overlay",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🖼️ تعتيم صورة الخلفية (%)",
+          "required": false,
+          "value": 45,
+          "minimum": 0,
+          "maximum": 90
+        },
+        {
+          "id": "s_pattern",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🖼️ زخرفة الخلفية",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "نقاط",
+              "value": "dots",
+              "key": "dots"
+            },
+            {
+              "label": "شبكة",
+              "value": "grid",
+              "key": "grid"
+            },
+            {
+              "label": "نجمة عربية",
+              "value": "arabesque",
+              "key": "arabesque"
+            },
+            {
+              "label": "أمواج",
+              "value": "waves",
+              "key": "waves"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            }
+          ]
+        },
+        {
+          "id": "s_font",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔤 الخط",
+          "required": false,
+          "options": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            },
+            {
+              "label": "تجوال",
+              "value": "tajawal",
+              "key": "tajawal"
+            },
+            {
+              "label": "القاهرة",
+              "value": "cairo",
+              "key": "cairo"
+            },
+            {
+              "label": "المراعي",
+              "value": "almarai",
+              "key": "almarai"
+            },
+            {
+              "label": "IBM Plex عربي",
+              "value": "plex",
+              "key": "plex"
+            },
+            {
+              "label": "المسيري",
+              "value": "messiri",
+              "key": "messiri"
+            },
+            {
+              "label": "ريدكس",
+              "value": "readex",
+              "key": "readex"
+            },
+            {
+              "label": "نوتو كوفي",
+              "value": "kufi",
+              "key": "kufi"
+            },
+            {
+              "label": "أميري",
+              "value": "amiri",
+              "key": "amiri"
+            },
+            {
+              "label": "روبيك",
+              "value": "rubik",
+              "key": "rubik"
+            }
+          ],
+          "selected": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            }
+          ]
+        },
+        {
+          "id": "s_title_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم العنوان (px)",
+          "required": false,
+          "value": 38,
+          "minimum": 18,
+          "maximum": 72
+        },
+        {
+          "id": "s_text_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم النص (px)",
+          "required": false,
+          "value": 16,
+          "minimum": 12,
+          "maximum": 22
+        },
+        {
+          "id": "s_align",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 محاذاة العنوان",
+          "required": false,
+          "options": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            },
+            {
+              "label": "في المنتصف",
+              "value": "center",
+              "key": "center"
+            },
+            {
+              "label": "نهاية السطر",
+              "value": "end",
+              "key": "end"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            }
+          ]
+        },
+        {
+          "id": "s_width",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 عرض المحتوى",
+          "required": false,
+          "options": [
+            {
+              "label": "ضيق",
+              "value": "narrow",
+              "key": "narrow"
+            },
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "عريض",
+              "value": "wide",
+              "key": "wide"
+            },
+            {
+              "label": "كامل الشاشة",
+              "value": "full",
+              "key": "full"
+            }
+          ],
+          "selected": [
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            }
+          ]
+        },
+        {
+          "id": "s_pad_top",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة العلوية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_pad_bottom",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة السفلية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_gap",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة بين العناصر (px)",
+          "required": false,
+          "value": 18,
+          "minimum": 4,
+          "maximum": 48
+        },
+        {
+          "id": "s_radius",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 استدارة الزوايا (px)",
+          "required": false,
+          "value": 22,
+          "minimum": 0,
+          "maximum": 48
+        },
+        {
+          "id": "s_shadow",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 عمق الظل (0-5)",
+          "required": false,
+          "value": 2,
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "id": "s_border",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📐 إطار رفيع حول البطاقات",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_btn_style",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔘 شكل الأزرار",
+          "required": false,
+          "options": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            },
+            {
+              "label": "مستدير",
+              "value": "rounded",
+              "key": "rounded"
+            },
+            {
+              "label": "حاد",
+              "value": "square",
+              "key": "square"
+            },
+            {
+              "label": "إطار فقط",
+              "value": "outline",
+              "key": "outline"
+            },
+            {
+              "label": "خط سفلي",
+              "value": "underline",
+              "key": "underline"
+            }
+          ],
+          "selected": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            }
+          ]
+        },
+        {
+          "id": "s_anim",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "✨ حركة الظهور",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "تلاشي",
+              "value": "fade",
+              "key": "fade"
+            },
+            {
+              "label": "صعود",
+              "value": "rise",
+              "key": "rise"
+            },
+            {
+              "label": "تكبير",
+              "value": "zoom",
+              "key": "zoom"
+            },
+            {
+              "label": "ضبابي",
+              "value": "blur",
+              "key": "blur"
+            },
+            {
+              "label": "انزلاق",
+              "value": "slide",
+              "key": "slide"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلاشي",
+              "value": "fade",
+              "key": "fade"
+            }
+          ]
+        },
+        {
+          "id": "s_anim_ms",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "✨ سرعة الحركة (ms)",
+          "required": false,
+          "value": 700,
+          "minimum": 150,
+          "maximum": 2000
+        },
+        {
+          "id": "s_stagger",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "✨ ظهور متتابع للعناصر",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "s_hide_mobile",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📱 إخفاء على الجوال",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_hide_desktop",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🖥️ إخفاء على الكمبيوتر",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_anchor",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "🔗 معرّف القسم للروابط الداخلية (مثلاً offers)",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "id": "s_hints",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
+          "required": false,
+          "value": true,
+          "selected": true
         }
-      ]
+      ],
+      "key": "3986cfe6-4d00-5aea-b9f7-f16fabf84dc7",
+      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-video-hero.jpg"
     },
     {
       "title": "مِرآة · معرض الصور",
       "icon": "sicon-image",
       "name": "mirah-gallery",
-      "key": "ee591e00-a6b9-5ec4-8558-456a6b1fa890",
-      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-gallery.jpg",
       "fields": [
+        {
+          "id": "eyebrow",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "سطر علوي صغير",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "من عالمنا",
+          "placeholder": "",
+          "multilanguage": true
+        },
         {
           "id": "title",
           "icon": "sicon-format-text-alt",
@@ -343,8 +2570,8 @@
           "label": "العنوان",
           "format": "text",
           "required": false,
-          "maxLength": 120,
-          "value": "من عالمنا",
+          "maxLength": 90,
+          "value": "لقطات تحكي قصتنا",
           "placeholder": "",
           "multilanguage": true
         },
@@ -355,20 +2582,31 @@
           "label": "الوصف",
           "format": "textarea",
           "required": false,
-          "maxLength": 200,
-          "value": "",
+          "maxLength": 260,
+          "value": "صور من منتجاتنا وعملائنا، اضغط على أي صورة لعرضها بالحجم الكامل",
           "placeholder": "",
           "multilanguage": true
+        },
+        {
+          "id": "s_show_head",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار العنوان والوصف",
+          "required": false,
+          "value": true,
+          "selected": true
         },
         {
           "id": "images",
           "icon": "sicon-list",
           "type": "collection",
           "format": "collection",
-          "required": true,
-          "minLength": 1,
+          "required": false,
+          "minLength": 0,
           "maxLength": 24,
           "item_label": "صورة",
+          "label": "الصور",
           "fields": [
             {
               "id": "image",
@@ -383,7 +2621,7 @@
               "id": "caption",
               "icon": "sicon-format-text-alt",
               "type": "string",
-              "label": "تعليق",
+              "label": "تعليق (اختياري)",
               "format": "text",
               "required": false,
               "maxLength": 60,
@@ -396,54 +2634,715 @@
               "icon": "sicon-link",
               "type": "string",
               "format": "url",
-              "label": "رابط تسوّق (اختياري)",
+              "label": "رابط (اختياري)",
               "required": false,
               "value": "",
-              "placeholder": "https://"
+              "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"
             }
           ],
-          "value": []
+          "value": [
+            {
+              "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/lookbook.jpg",
+              "caption": "إطلالة الموسم"
+            },
+            {
+              "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/life-1.jpg",
+              "caption": "لحظات يومية"
+            },
+            {
+              "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/cat-perfume.jpg",
+              "caption": "عطور فاخرة"
+            },
+            {
+              "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/life-2.jpg",
+              "caption": "تفاصيل تهمك"
+            },
+            {
+              "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/cat-accessories.jpg",
+              "caption": "إكسسوارات"
+            },
+            {
+              "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/gifts.jpg",
+              "caption": "هدايا مختارة"
+            }
+          ]
+        },
+        {
+          "id": "layout",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "التخطيط",
+          "required": false,
+          "options": [
+            {
+              "label": "شبكة متدرجة",
+              "value": "masonry",
+              "key": "masonry"
+            },
+            {
+              "label": "شبكة متساوية",
+              "value": "grid",
+              "key": "grid"
+            },
+            {
+              "label": "شريط بالسحب",
+              "value": "slider",
+              "key": "slider"
+            }
+          ],
+          "selected": [
+            {
+              "label": "شبكة متدرجة",
+              "value": "masonry",
+              "key": "masonry"
+            }
+          ]
         },
         {
           "id": "columns",
           "icon": "sicon-hashtag",
           "type": "number",
           "format": "slider",
-          "label": "عدد الأعمدة",
+          "label": "أعمدة الكمبيوتر",
           "required": false,
           "value": 3,
           "minimum": 2,
           "maximum": 5
         },
         {
-          "id": "handle",
-          "icon": "sicon-link",
-          "type": "string",
-          "format": "url",
-          "label": "رابط حسابك في انستقرام (اختياري)",
+          "id": "mcolumns",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "أعمدة الجوال",
           "required": false,
-          "value": "",
-          "placeholder": "https://"
+          "value": 2,
+          "minimum": 1,
+          "maximum": 3
         },
         {
-          "id": "color",
+          "id": "lightbox",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "عرض الصورة بالحجم الكامل عند الضغط",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "captions",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار التعليقات",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "hover_zoom",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "تكبير خفيف عند المرور",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "handle",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "حسابك في إنستقرام (اختياري، بدون @)",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "",
+          "placeholder": "yourstore"
+        },
+        {
+          "id": "follow_text",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "نص زر المتابعة",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "تابعنا على إنستقرام",
+          "placeholder": "",
+          "multilanguage": true
+        },
+        {
+          "id": "s_theme",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🎨 نمط التصميم",
+          "required": false,
+          "options": [
+            {
+              "label": "تلقائي (ألوان متجرك)",
+              "value": "auto",
+              "key": "auto"
+            },
+            {
+              "label": "فاتح",
+              "value": "light",
+              "key": "light"
+            },
+            {
+              "label": "عاجي فاخر",
+              "value": "ivory",
+              "key": "ivory"
+            },
+            {
+              "label": "داكن",
+              "value": "dark",
+              "key": "dark"
+            },
+            {
+              "label": "ليلي ملكي",
+              "value": "midnight",
+              "key": "midnight"
+            },
+            {
+              "label": "زجاجي",
+              "value": "glass",
+              "key": "glass"
+            },
+            {
+              "label": "بلون المتجر",
+              "value": "accent",
+              "key": "accent"
+            }
+          ],
+          "selected": [
+            {
+              "label": "تلقائي (ألوان متجرك)",
+              "value": "auto",
+              "key": "auto"
+            }
+          ]
+        },
+        {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون مميز (اختياري — الافتراضي لون متجرك)",
+          "label": "🎨 اللون الأساسي",
+          "required": false,
+          "value": "#b88a44"
+        },
+        {
+          "id": "s_accent2",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 اللون الثانوي",
+          "required": false,
+          "value": "#7a5a2c"
+        },
+        {
+          "id": "s_bg",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون الخلفية",
+          "required": false,
+          "value": "#ffffff"
+        },
+        {
+          "id": "s_text",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون النص",
+          "required": false,
+          "value": "#17140f"
+        },
+        {
+          "id": "s_card",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون البطاقات",
+          "required": false,
+          "value": "#faf8f4"
+        },
+        {
+          "id": "s_bg_image",
+          "icon": "sicon-image-landscape",
+          "type": "string",
+          "format": "image",
+          "label": "🖼️ صورة خلفية للقسم (اختياري)",
           "required": false,
           "value": ""
+        },
+        {
+          "id": "s_overlay",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🖼️ تعتيم صورة الخلفية (%)",
+          "required": false,
+          "value": 45,
+          "minimum": 0,
+          "maximum": 90
+        },
+        {
+          "id": "s_pattern",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🖼️ زخرفة الخلفية",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "نقاط",
+              "value": "dots",
+              "key": "dots"
+            },
+            {
+              "label": "شبكة",
+              "value": "grid",
+              "key": "grid"
+            },
+            {
+              "label": "نجمة عربية",
+              "value": "arabesque",
+              "key": "arabesque"
+            },
+            {
+              "label": "أمواج",
+              "value": "waves",
+              "key": "waves"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            }
+          ]
+        },
+        {
+          "id": "s_font",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔤 الخط",
+          "required": false,
+          "options": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            },
+            {
+              "label": "تجوال",
+              "value": "tajawal",
+              "key": "tajawal"
+            },
+            {
+              "label": "القاهرة",
+              "value": "cairo",
+              "key": "cairo"
+            },
+            {
+              "label": "المراعي",
+              "value": "almarai",
+              "key": "almarai"
+            },
+            {
+              "label": "IBM Plex عربي",
+              "value": "plex",
+              "key": "plex"
+            },
+            {
+              "label": "المسيري",
+              "value": "messiri",
+              "key": "messiri"
+            },
+            {
+              "label": "ريدكس",
+              "value": "readex",
+              "key": "readex"
+            },
+            {
+              "label": "نوتو كوفي",
+              "value": "kufi",
+              "key": "kufi"
+            },
+            {
+              "label": "أميري",
+              "value": "amiri",
+              "key": "amiri"
+            },
+            {
+              "label": "روبيك",
+              "value": "rubik",
+              "key": "rubik"
+            }
+          ],
+          "selected": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            }
+          ]
+        },
+        {
+          "id": "s_title_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم العنوان (px)",
+          "required": false,
+          "value": 38,
+          "minimum": 18,
+          "maximum": 72
+        },
+        {
+          "id": "s_text_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم النص (px)",
+          "required": false,
+          "value": 16,
+          "minimum": 12,
+          "maximum": 22
+        },
+        {
+          "id": "s_align",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 محاذاة العنوان",
+          "required": false,
+          "options": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            },
+            {
+              "label": "في المنتصف",
+              "value": "center",
+              "key": "center"
+            },
+            {
+              "label": "نهاية السطر",
+              "value": "end",
+              "key": "end"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            }
+          ]
+        },
+        {
+          "id": "s_width",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 عرض المحتوى",
+          "required": false,
+          "options": [
+            {
+              "label": "ضيق",
+              "value": "narrow",
+              "key": "narrow"
+            },
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "عريض",
+              "value": "wide",
+              "key": "wide"
+            },
+            {
+              "label": "كامل الشاشة",
+              "value": "full",
+              "key": "full"
+            }
+          ],
+          "selected": [
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            }
+          ]
+        },
+        {
+          "id": "s_pad_top",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة العلوية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_pad_bottom",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة السفلية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_gap",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة بين العناصر (px)",
+          "required": false,
+          "value": 18,
+          "minimum": 4,
+          "maximum": 48
+        },
+        {
+          "id": "s_radius",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 استدارة الزوايا (px)",
+          "required": false,
+          "value": 22,
+          "minimum": 0,
+          "maximum": 48
+        },
+        {
+          "id": "s_shadow",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 عمق الظل (0-5)",
+          "required": false,
+          "value": 2,
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "id": "s_border",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📐 إطار رفيع حول البطاقات",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_btn_style",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔘 شكل الأزرار",
+          "required": false,
+          "options": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            },
+            {
+              "label": "مستدير",
+              "value": "rounded",
+              "key": "rounded"
+            },
+            {
+              "label": "حاد",
+              "value": "square",
+              "key": "square"
+            },
+            {
+              "label": "إطار فقط",
+              "value": "outline",
+              "key": "outline"
+            },
+            {
+              "label": "خط سفلي",
+              "value": "underline",
+              "key": "underline"
+            }
+          ],
+          "selected": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            }
+          ]
+        },
+        {
+          "id": "s_anim",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "✨ حركة الظهور",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "تلاشي",
+              "value": "fade",
+              "key": "fade"
+            },
+            {
+              "label": "صعود",
+              "value": "rise",
+              "key": "rise"
+            },
+            {
+              "label": "تكبير",
+              "value": "zoom",
+              "key": "zoom"
+            },
+            {
+              "label": "ضبابي",
+              "value": "blur",
+              "key": "blur"
+            },
+            {
+              "label": "انزلاق",
+              "value": "slide",
+              "key": "slide"
+            }
+          ],
+          "selected": [
+            {
+              "label": "صعود",
+              "value": "rise",
+              "key": "rise"
+            }
+          ]
+        },
+        {
+          "id": "s_anim_ms",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "✨ سرعة الحركة (ms)",
+          "required": false,
+          "value": 700,
+          "minimum": 150,
+          "maximum": 2000
+        },
+        {
+          "id": "s_stagger",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "✨ ظهور متتابع للعناصر",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "s_hide_mobile",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📱 إخفاء على الجوال",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_hide_desktop",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🖥️ إخفاء على الكمبيوتر",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_anchor",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "🔗 معرّف القسم للروابط الداخلية (مثلاً offers)",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "id": "s_hints",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
+          "required": false,
+          "value": true,
+          "selected": true
         }
-      ]
+      ],
+      "key": "ee591e00-a6b9-5ec4-8558-456a6b1fa890",
+      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-gallery.jpg"
     },
     {
       "title": "مِرآة · أكمل الإطلالة",
       "icon": "sicon-shopping-bag",
       "name": "mirah-shop-look",
-      "key": "c8c04cf5-f9ed-541f-930c-b94bb35071c4",
-      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-shop-look.jpg",
       "fields": [
+        {
+          "id": "eyebrow",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "سطر علوي صغير",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "أكمل الإطلالة",
+          "placeholder": "",
+          "multilanguage": true
+        },
         {
           "id": "title",
           "icon": "sicon-format-text-alt",
@@ -451,8 +3350,8 @@
           "label": "العنوان",
           "format": "text",
           "required": false,
-          "maxLength": 120,
-          "value": "الإطلالة كاملة",
+          "maxLength": 90,
+          "value": "الإطلالة كاملة بضغطة",
           "placeholder": "",
           "multilanguage": true
         },
@@ -463,10 +3362,20 @@
           "label": "الوصف",
           "format": "textarea",
           "required": false,
-          "maxLength": 200,
-          "value": "اختر القطع اللي تبيها وأضفها بضغطة",
+          "maxLength": 260,
+          "value": "اختر القطع اللي تبيها وأضفها للسلة مرة وحدة",
           "placeholder": "",
           "multilanguage": true
+        },
+        {
+          "id": "s_show_head",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار العنوان والوصف",
+          "required": false,
+          "value": true,
+          "selected": true
         },
         {
           "id": "image",
@@ -475,47 +3384,694 @@
           "format": "image",
           "label": "صورة الإطلالة",
           "required": false,
-          "value": ""
+          "value": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/media/hero-fashion.jpg"
         },
         {
           "id": "products",
           "icon": "sicon-box",
           "type": "items",
-          "label": "اختر المنتجات",
+          "label": "المنتجات (اتركها فارغة ليختار العنصر تلقائياً من بيانات متجرك)",
           "placeholder": "ابحث في منتجاتك...",
           "format": "dropdown-list",
           "source": "products",
           "options": [],
-          "required": true,
+          "required": false,
           "selected": [],
           "searchable": true,
           "multichoice": true,
-          "minLength": 2,
-          "maxLength": 6
+          "minLength": 0,
+          "maxLength": 8
+        },
+        {
+          "id": "auto_source",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🤖 المصدر التلقائي عند ترك المنتجات فارغة",
+          "required": false,
+          "options": [
+            {
+              "label": "الأكثر مبيعاً",
+              "value": "best_selling",
+              "key": "best_selling"
+            },
+            {
+              "label": "الأحدث",
+              "value": "latest",
+              "key": "latest"
+            },
+            {
+              "label": "العروض",
+              "value": "offers",
+              "key": "offers"
+            },
+            {
+              "label": "الأعلى تقييماً",
+              "value": "top-rated",
+              "key": "top-rated"
+            }
+          ],
+          "selected": [
+            {
+              "label": "الأكثر مبيعاً",
+              "value": "best_selling",
+              "key": "best_selling"
+            }
+          ]
+        },
+        {
+          "id": "limit",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "عدد المنتجات المعروضة",
+          "required": false,
+          "value": 4,
+          "minimum": 1,
+          "maximum": 8
+        },
+        {
+          "id": "preselect",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "تحديد كل القطع مسبقاً",
+          "required": false,
+          "value": true,
+          "selected": true
         },
         {
           "id": "note",
           "icon": "sicon-format-text-alt",
           "type": "string",
-          "label": "ملاحظة تحت المجموع (اختياري)",
+          "label": "ملاحظة صغيرة (اختياري)",
           "format": "text",
           "required": false,
-          "maxLength": 60,
-          "value": "",
-          "placeholder": "مثلاً: شحن مجاني للإطلالة كاملة",
+          "maxLength": 80,
+          "value": "القطع متوفرة بالمقاسات كلها",
+          "placeholder": "",
           "multilanguage": true
         },
         {
-          "id": "color",
+          "id": "button",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "نص زر الإضافة",
+          "format": "text",
+          "required": false,
+          "maxLength": 30,
+          "value": "أضف المختار للسلة",
+          "placeholder": "",
+          "multilanguage": true
+        },
+        {
+          "id": "layout",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "التخطيط",
+          "required": false,
+          "options": [
+            {
+              "label": "الصورة بجانب القطع",
+              "value": "side",
+              "key": "side"
+            },
+            {
+              "label": "الصورة فوق القطع",
+              "value": "top",
+              "key": "top"
+            }
+          ],
+          "selected": [
+            {
+              "label": "الصورة بجانب القطع",
+              "value": "side",
+              "key": "side"
+            }
+          ]
+        },
+        {
+          "id": "sticky_image",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "تثبيت الصورة أثناء التمرير",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "s_theme",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🎨 نمط التصميم",
+          "required": false,
+          "options": [
+            {
+              "label": "تلقائي (ألوان متجرك)",
+              "value": "auto",
+              "key": "auto"
+            },
+            {
+              "label": "فاتح",
+              "value": "light",
+              "key": "light"
+            },
+            {
+              "label": "عاجي فاخر",
+              "value": "ivory",
+              "key": "ivory"
+            },
+            {
+              "label": "داكن",
+              "value": "dark",
+              "key": "dark"
+            },
+            {
+              "label": "ليلي ملكي",
+              "value": "midnight",
+              "key": "midnight"
+            },
+            {
+              "label": "زجاجي",
+              "value": "glass",
+              "key": "glass"
+            },
+            {
+              "label": "بلون المتجر",
+              "value": "accent",
+              "key": "accent"
+            }
+          ],
+          "selected": [
+            {
+              "label": "عاجي فاخر",
+              "value": "ivory",
+              "key": "ivory"
+            }
+          ]
+        },
+        {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "لون مميز (اختياري — الافتراضي لون متجرك)",
+          "label": "🎨 اللون الأساسي",
+          "required": false,
+          "value": "#b88a44"
+        },
+        {
+          "id": "s_accent2",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 اللون الثانوي",
+          "required": false,
+          "value": "#7a5a2c"
+        },
+        {
+          "id": "s_bg",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون الخلفية",
+          "required": false,
+          "value": "#ffffff"
+        },
+        {
+          "id": "s_text",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون النص",
+          "required": false,
+          "value": "#17140f"
+        },
+        {
+          "id": "s_card",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "🎨 لون البطاقات",
+          "required": false,
+          "value": "#faf8f4"
+        },
+        {
+          "id": "s_bg_image",
+          "icon": "sicon-image-landscape",
+          "type": "string",
+          "format": "image",
+          "label": "🖼️ صورة خلفية للقسم (اختياري)",
           "required": false,
           "value": ""
+        },
+        {
+          "id": "s_overlay",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🖼️ تعتيم صورة الخلفية (%)",
+          "required": false,
+          "value": 45,
+          "minimum": 0,
+          "maximum": 90
+        },
+        {
+          "id": "s_pattern",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🖼️ زخرفة الخلفية",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "نقاط",
+              "value": "dots",
+              "key": "dots"
+            },
+            {
+              "label": "شبكة",
+              "value": "grid",
+              "key": "grid"
+            },
+            {
+              "label": "نجمة عربية",
+              "value": "arabesque",
+              "key": "arabesque"
+            },
+            {
+              "label": "أمواج",
+              "value": "waves",
+              "key": "waves"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            }
+          ]
+        },
+        {
+          "id": "s_font",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔤 الخط",
+          "required": false,
+          "options": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            },
+            {
+              "label": "تجوال",
+              "value": "tajawal",
+              "key": "tajawal"
+            },
+            {
+              "label": "القاهرة",
+              "value": "cairo",
+              "key": "cairo"
+            },
+            {
+              "label": "المراعي",
+              "value": "almarai",
+              "key": "almarai"
+            },
+            {
+              "label": "IBM Plex عربي",
+              "value": "plex",
+              "key": "plex"
+            },
+            {
+              "label": "المسيري",
+              "value": "messiri",
+              "key": "messiri"
+            },
+            {
+              "label": "ريدكس",
+              "value": "readex",
+              "key": "readex"
+            },
+            {
+              "label": "نوتو كوفي",
+              "value": "kufi",
+              "key": "kufi"
+            },
+            {
+              "label": "أميري",
+              "value": "amiri",
+              "key": "amiri"
+            },
+            {
+              "label": "روبيك",
+              "value": "rubik",
+              "key": "rubik"
+            }
+          ],
+          "selected": [
+            {
+              "label": "خط المتجر",
+              "value": "inherit",
+              "key": "inherit"
+            }
+          ]
+        },
+        {
+          "id": "s_title_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم العنوان (px)",
+          "required": false,
+          "value": 38,
+          "minimum": 18,
+          "maximum": 72
+        },
+        {
+          "id": "s_text_size",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "🔤 حجم النص (px)",
+          "required": false,
+          "value": 16,
+          "minimum": 12,
+          "maximum": 22
+        },
+        {
+          "id": "s_align",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 محاذاة العنوان",
+          "required": false,
+          "options": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            },
+            {
+              "label": "في المنتصف",
+              "value": "center",
+              "key": "center"
+            },
+            {
+              "label": "نهاية السطر",
+              "value": "end",
+              "key": "end"
+            }
+          ],
+          "selected": [
+            {
+              "label": "بداية السطر",
+              "value": "start",
+              "key": "start"
+            }
+          ]
+        },
+        {
+          "id": "s_width",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "📐 عرض المحتوى",
+          "required": false,
+          "options": [
+            {
+              "label": "ضيق",
+              "value": "narrow",
+              "key": "narrow"
+            },
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            },
+            {
+              "label": "عريض",
+              "value": "wide",
+              "key": "wide"
+            },
+            {
+              "label": "كامل الشاشة",
+              "value": "full",
+              "key": "full"
+            }
+          ],
+          "selected": [
+            {
+              "label": "عادي",
+              "value": "normal",
+              "key": "normal"
+            }
+          ]
+        },
+        {
+          "id": "s_pad_top",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة العلوية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_pad_bottom",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة السفلية (px)",
+          "required": false,
+          "value": 56,
+          "minimum": 0,
+          "maximum": 200
+        },
+        {
+          "id": "s_gap",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 المسافة بين العناصر (px)",
+          "required": false,
+          "value": 18,
+          "minimum": 4,
+          "maximum": 48
+        },
+        {
+          "id": "s_radius",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 استدارة الزوايا (px)",
+          "required": false,
+          "value": 22,
+          "minimum": 0,
+          "maximum": 48
+        },
+        {
+          "id": "s_shadow",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "📐 عمق الظل (0-5)",
+          "required": false,
+          "value": 2,
+          "minimum": 0,
+          "maximum": 5
+        },
+        {
+          "id": "s_border",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📐 إطار رفيع حول البطاقات",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_btn_style",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "🔘 شكل الأزرار",
+          "required": false,
+          "options": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            },
+            {
+              "label": "مستدير",
+              "value": "rounded",
+              "key": "rounded"
+            },
+            {
+              "label": "حاد",
+              "value": "square",
+              "key": "square"
+            },
+            {
+              "label": "إطار فقط",
+              "value": "outline",
+              "key": "outline"
+            },
+            {
+              "label": "خط سفلي",
+              "value": "underline",
+              "key": "underline"
+            }
+          ],
+          "selected": [
+            {
+              "label": "كبسولة",
+              "value": "pill",
+              "key": "pill"
+            }
+          ]
+        },
+        {
+          "id": "s_anim",
+          "icon": "sicon-list",
+          "type": "items",
+          "format": "radio-list",
+          "label": "✨ حركة الظهور",
+          "required": false,
+          "options": [
+            {
+              "label": "بدون",
+              "value": "none",
+              "key": "none"
+            },
+            {
+              "label": "تلاشي",
+              "value": "fade",
+              "key": "fade"
+            },
+            {
+              "label": "صعود",
+              "value": "rise",
+              "key": "rise"
+            },
+            {
+              "label": "تكبير",
+              "value": "zoom",
+              "key": "zoom"
+            },
+            {
+              "label": "ضبابي",
+              "value": "blur",
+              "key": "blur"
+            },
+            {
+              "label": "انزلاق",
+              "value": "slide",
+              "key": "slide"
+            }
+          ],
+          "selected": [
+            {
+              "label": "صعود",
+              "value": "rise",
+              "key": "rise"
+            }
+          ]
+        },
+        {
+          "id": "s_anim_ms",
+          "icon": "sicon-hashtag",
+          "type": "number",
+          "format": "slider",
+          "label": "✨ سرعة الحركة (ms)",
+          "required": false,
+          "value": 700,
+          "minimum": 150,
+          "maximum": 2000
+        },
+        {
+          "id": "s_stagger",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "✨ ظهور متتابع للعناصر",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "s_hide_mobile",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "📱 إخفاء على الجوال",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_hide_desktop",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🖥️ إخفاء على الكمبيوتر",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "s_anchor",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "🔗 معرّف القسم للروابط الداخلية (مثلاً offers)",
+          "format": "text",
+          "required": false,
+          "maxLength": 40,
+          "value": "",
+          "placeholder": ""
+        },
+        {
+          "id": "s_hints",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
+          "required": false,
+          "value": true,
+          "selected": true
         }
-      ]
+      ],
+      "key": "c8c04cf5-f9ed-541f-930c-b94bb35071c4",
+      "image": "https://raw.githubusercontent.com/fooz1980k-sudo/tw-mirah/main/previews/mirah-shop-look.jpg"
     }
   ]
 }
