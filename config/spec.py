@@ -13,7 +13,7 @@ ba = dict(title="مِرآة · قبل وبعد", icon="sicon-swap-horizontal", n
     IMG("before", "صورة «قبل»", media("before.jpg")), IMG("after", "صورة «بعد»", media("after.jpg")), T("before_label", "عنوان «قبل»", "قبل", mx=20), T("after_label", "عنوان «بعد»", "بعد", mx=20),
     NUM("start", "موضع الخط عند البداية (%)", 50, 5, 95), RADIO("direction", "اتجاه السحب", [("h", "أفقي"), ("v", "عمودي")]), SW("hint_anim", "حركة تلميح عند الظهور", True),
     COLL("points", "نقاط الفرق (تظهر بجانب الصورة)", [ICON("icon", "الأيقونة", "check"), T("text", "النقطة", "نقطة جديدة", mx=60)],
-         [{"icon": ICONV("sparkle"), "text": "لمعان يرجع كأنه جديد"}, {"icon": ICONV("shield"), "text": "حماية تدوم أطول"}, {"icon": ICONV("clock"), "text": "النتيجة خلال دقائق"}], mx=6, item="نقطة"),
+         [{"icon": ICONV("sparkle"), "text": "مثال: الفرق الأول هنا"}, {"icon": ICONV("shield"), "text": "مثال: الفرق الثاني هنا"}, {"icon": ICONV("clock"), "text": "مثال: الفرق الثالث هنا"}], mx=6, item="نقطة"),
     T("button", "نص الزر", "اطلبه الآن", mx=30), URL("link", "رابط الزر"), PROD("product", "منتج مرتبط (اختياري: يظهر سعره مع الزر)", mx=1), NUM("ratio", "نسبة ارتفاع الصورة (%)", 75, 40, 140)] + DESIGN())
 video = dict(title="مِرآة · فيديو سينمائي", icon="sicon-video", name="mirah-video-hero", fields=[
     URL("video", "رابط فيديو MP4 أو يوتيوب (اختياري — بدونه تعرض الصور بحركة سينمائية)"), IMG("poster", "صورة الغلاف / الصورة الأولى", media("hero-fashion.jpg")),
