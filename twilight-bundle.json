@@ -16,7 +16,7 @@
     "components": [
         {
             "title": "مِرآة · صورة تسوّق",
-            "icon": "sicon-cursor-click",
+            "icon": "sicon-mouse-buttons",
             "name": "mirah-lookbook",
             "fields": [
                 {
@@ -67,7 +67,7 @@
                 },
                 {
                     "id": "image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "الصورة (يفضّل 1600×1100)",
@@ -76,7 +76,7 @@
                 },
                 {
                     "id": "image_m",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "صورة الجوال (اختياري)",
@@ -369,7 +369,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -379,7 +379,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -389,7 +389,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -399,7 +399,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -409,7 +409,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -419,7 +419,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -859,7 +859,7 @@
         },
         {
             "title": "مِرآة · قبل وبعد",
-            "icon": "sicon-swap-horizontal",
+            "icon": "sicon-swap-stroke",
             "name": "mirah-before-after",
             "fields": [
                 {
@@ -910,7 +910,7 @@
                 },
                 {
                     "id": "before",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "صورة «قبل»",
@@ -919,7 +919,7 @@
                 },
                 {
                     "id": "after",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "صورة «بعد»",
@@ -1300,7 +1300,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1310,7 +1310,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1320,7 +1320,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1330,7 +1330,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1340,7 +1340,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1350,7 +1350,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -1790,7 +1790,7 @@
         },
         {
             "title": "مِرآة · فيديو سينمائي",
-            "icon": "sicon-video",
+            "icon": "sicon-camera-movie",
             "name": "mirah-video-hero",
             "fields": [
                 {
@@ -1805,7 +1805,7 @@
                 },
                 {
                     "id": "poster",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "صورة الغلاف / الصورة الأولى",
@@ -1825,7 +1825,7 @@
                     "fields": [
                         {
                             "id": "image",
-                            "icon": "sicon-image-landscape",
+                            "icon": "sicon-image",
                             "type": "string",
                             "format": "image",
                             "label": "الصورة",
@@ -2071,7 +2071,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2081,7 +2081,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2091,7 +2091,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2101,7 +2101,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2111,7 +2111,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2121,7 +2121,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -2623,7 +2623,7 @@
                     "fields": [
                         {
                             "id": "image",
-                            "icon": "sicon-image-landscape",
+                            "icon": "sicon-image",
                             "type": "string",
                             "format": "image",
                             "label": "الصورة",
@@ -2851,7 +2851,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2861,7 +2861,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2871,7 +2871,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2881,7 +2881,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2891,7 +2891,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2901,7 +2901,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -3392,7 +3392,7 @@
                 },
                 {
                     "id": "image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "صورة الإطلالة",
@@ -3598,7 +3598,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3608,7 +3608,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3618,7 +3618,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3628,7 +3628,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3638,7 +3638,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3648,7 +3648,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",
